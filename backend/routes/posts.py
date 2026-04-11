@@ -1,100 +1,19 @@
-from flask import Flask, request, jsonify
-import mysql.connector
-import bcrypt
+from flask import Blueprint, request, jsonify, current_app
 import jwt
+import mysql.connector
+from db import get_db_connection
 
-app = Flask(__name__)
+posts_bp = Blueprint('posts', __name__)
 
-app.config['SECRET_KEY'] = 'my_secret_key'
-
-def get_db_connection():
-    return mysql.connector.connect(
-        unix_socket="/Applications/XAMPP/xamppfiles/var/mysql/mysql.sock",
-        user="root",
-        password="",
-        database="blog_db"
-    )
-
-@app.route('/register', methods=['POST'])
-def register():
-    data = request.get_json()
-    
-    if not data or not data.get('username') or not data.get('password'):
-        return jsonify({'error': 'Username and password are required'}), 400
-
-    username = data['username']
-    password = data['password']
-
-    salt = bcrypt.gensalt()
-    hashed_password = bcrypt.hashpw(password.encode('utf-8'), salt).decode('utf-8')
-
-    try:
-        db = get_db_connection()
-        cursor = db.cursor()
-        
-        sql = "INSERT INTO users (username, password) VALUES (%s, %s)"
-        val = (username, hashed_password)
-        
-        cursor.execute(sql, val)
-        db.commit()
-        
-        return jsonify({'message': 'User registered successfully!'}), 201
-
-    except mysql.connector.Error as err:
-        return jsonify({'error': f"Database error (maybe username exists): {err}"}), 409
-    
-    except Exception as e:
-        return jsonify({'error': str(e)}), 500
-    
-    finally:
-        if 'cursor' in locals() and cursor is not None:
-            cursor.close()
-        if 'db' in locals() and db.is_connected():
-            db.close()
-
-@app.route('/login', methods=['POST'])
-def login():
-    data = request.get_json()
-    
-    if not data or not data.get('username') or not data.get('password'):
-        return jsonify({'error': 'Username and password are required'}), 400
-
-    try:
-        db = get_db_connection()
-        cursor = db.cursor(dictionary=True)
-        
-        cursor.execute("SELECT * FROM users WHERE username = %s", (data['username'],))
-        user = cursor.fetchone()
-        
-        if user and bcrypt.checkpw(data['password'].encode('utf-8'), user['password'].encode('utf-8')):
-
-            token = jwt.encode({'user_id': user['id']}, app.config['SECRET_KEY'], algorithm="HS256")
-            return jsonify({'token': token}), 200
-            
-        return jsonify({'error': 'Invalid username or password'}), 401
-
-    except mysql.connector.Error as err:
-        return jsonify({'error': f"Database error: {err}"}), 500
-    
-    except Exception as e:
-        return jsonify({'error': str(e)}), 500
-    
-    finally:
-        if 'cursor' in locals() and cursor is not None:
-            cursor.close()
-        if 'db' in locals() and db.is_connected():
-            db.close()
-
-@app.route('/posts', methods=['POST'])
+@posts_bp.route('/posts', methods=['POST'])
 def create_post():
- 
     auth_header = request.headers.get('Authorization')
     if not auth_header:
         return jsonify({'error': 'Token is missing! Please login.'}), 401
 
     try:
         token_string = auth_header.split()[1]
-        data_token = jwt.decode(token_string, app.config['SECRET_KEY'], algorithms=["HS256"])
+        data_token = jwt.decode(token_string, current_app.config['SECRET_KEY'], algorithms=["HS256"])
         user_id = data_token['user_id']
     except:
         return jsonify({'error': 'Token is invalid or expired!'}), 401
@@ -117,31 +36,38 @@ def create_post():
         db.commit()
         
         post_id = cursor.lastrowid
-        
         return jsonify({'message': 'Post created successfully', 'id': post_id}), 201
 
     except mysql.connector.Error as err:
         return jsonify({'error': f"Database error: {err}"}), 500
-    
     except Exception as e:
         return jsonify({'error': str(e)}), 500
-    
     finally:
         if 'cursor' in locals() and cursor is not None:
             cursor.close()
         if 'db' in locals() and db.is_connected():
             db.close()
 
-@app.route('/posts', methods=['GET'])
+@posts_bp.route('/posts', methods=['GET'])
 def get_all_posts():
     try:
+        page = int(request.args.get('page', 1))
+        limit = int(request.args.get('limit', 10))
+        offset = (page - 1) * limit
+
         db = get_db_connection()
         cursor = db.cursor(dictionary=True) 
-        cursor.execute("SELECT * FROM posts")
+        
+        query = "SELECT * FROM posts ORDER BY id DESC LIMIT %s OFFSET %s"
+        cursor.execute(query, (limit, offset))
+        
         posts = cursor.fetchall()
         return jsonify(posts), 200
+        
     except mysql.connector.Error as err:
         return jsonify({'error': f"Database error: {err}"}), 500
+    except ValueError:
+        return jsonify({'error': "Invalid page or limit parameters"}), 400
     except Exception as e:
         return jsonify({'error': str(e)}), 500
     finally:
@@ -150,7 +76,7 @@ def get_all_posts():
         if 'db' in locals() and db.is_connected():
             db.close()
 
-@app.route('/posts/<int:id>', methods=['GET'])
+@posts_bp.route('/posts/<int:id>', methods=['GET'])
 def get_single_post(id):
     try:
         db = get_db_connection()
@@ -172,10 +98,9 @@ def get_single_post(id):
         if 'db' in locals() and db.is_connected():
             db.close()
 
-@app.route('/posts/<int:id>', methods=['PUT'])
+@posts_bp.route('/posts/<int:id>', methods=['PUT'])
 def update_post(id):
     data = request.get_json()
-    
     try:
         db = get_db_connection()
         cursor = db.cursor()
@@ -201,7 +126,7 @@ def update_post(id):
         if 'db' in locals() and db.is_connected():
             db.close()
 
-@app.route('/posts/<int:id>', methods=['DELETE'])
+@posts_bp.route('/posts/<int:id>', methods=['DELETE'])
 def delete_post(id):
     try:
         db = get_db_connection()
@@ -224,10 +149,3 @@ def delete_post(id):
             cursor.close()
         if 'db' in locals() and db.is_connected():
             db.close()
-
-def main():
-    app.run(debug=True)
-
-if __name__ == "__main__":
-    main()
-    

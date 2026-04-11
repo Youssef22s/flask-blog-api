@@ -1,0 +1,268 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background-color: #f0f2f5;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  color: #1c1e21;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+}
+.hidden {
+  display: none !important;
+}
+.message {
+  margin-top: 10px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.navbar {
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-content {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  color: #1877f2;
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.main-container {
+  max-width: 680px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+.feed-container {
+  margin-top: 20px;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  margin-bottom: 20px;
+  padding: 15px 20px;
+}
+.auth-card {
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 25px;
+}
+.auth-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.auth-header h2 {
+  color: #1877f2;
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+.auth-header p {
+  color: #606770;
+  font-size: 15px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  font-size: 16px;
+  background-color: #f5f6f7;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input-field:focus {
+  border-color: #1877f2;
+  background-color: #ffffff;
+}
+.flat-input {
+  border: none;
+  background-color: transparent;
+  margin-bottom: 5px;
+  padding: 10px 0;
+}
+.flat-input:focus {
+  border: none;
+  background-color: transparent;
+}
+textarea.flat-input {
+  resize: none;
+  font-size: 18px;
+}
+
+.btn {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.btn-primary {
+  background-color: #1877f2;
+  color: #ffffff;
+}
+.btn-primary:hover {
+  background-color: #166fe5;
+}
+.btn-success {
+  background-color: #42b72a;
+  color: #ffffff;
+}
+.btn-success:hover {
+  background-color: #36a420;
+}
+.btn-full {
+  width: 100%;
+  padding: 12px;
+}
+.btn-logout {
+  background-color: #e4e6eb;
+  color: #050505;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn-logout:hover {
+  background-color: #d8dadf;
+}
+
+.divider {
+  border-bottom: 1px solid #dadde1;
+  margin: 20px 0;
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #e4e6eb;
+  flex-shrink: 0;
+}
+
+.post-input-header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid #f0f2f5;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+}
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+.post-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid #e9eaec;
+  transition: all 0.2s ease;
+}
+
+.post-card:hover {
+  border-color: #d0d2d6;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.post-header {
+  margin-bottom: 14px;
+}
+
+.post-container {
+  display: flex;              
+  justify-content: space-between; 
+  align-items: center;       
+}
+
+.post-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3px;
+}
+
+.post-author {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1c1e21;
+  letter-spacing: 0.2px;
+}
+
+.post-id {
+  font-size: 12px;
+  color: #a0a3a8;
+  font-weight: 500;
+  padding-right: 8px;
+}
+
+.post-time {
+  font-size: 12px;
+  color: #8a8d91;
+}
+
+.post-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.post-text {
+  font-size: 15.5px;
+  color: #2b2d31;
+  line-height: 1.65;
+  letter-spacing: 0.1px;
+}
+
+.post-body::before {
+  content: "";
+  display: block;
+  height: 1px;
+  background: #f0f1f2;
+  margin-bottom: 14px;
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  font-size: 13px;
+  color: #b0b3b8;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: rgba(255, 0, 0, 0.08);
+  color: #e53935;
+}

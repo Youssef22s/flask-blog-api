@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SocialBlog</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav id="navbar" class="navbar hidden">
+      <div class="nav-content">
+        <h1 class="logo">SocialBlog</h1>
+        <button class="btn-logout" onclick="logout()">Log Out</button>
+      </div>
+    </nav>
+
+    <div class="main-container">
+      <div id="auth-section" class="card auth-card">
+        <div class="auth-header">
+          <h2>Welcome to SocialBlog</h2>
+          <p>Connect and share with your friends.</p>
+        </div>
+        <input
+          type="text"
+          id="username"
+          placeholder="Username"
+          class="input-field"
+        />
+        <input
+          type="password"
+          id="password"
+          placeholder="Password"
+          class="input-field"
+        />
+
+        <button class="btn btn-primary btn-full" onclick="login()">
+          Log In
+        </button>
+        <div class="divider"></div>
+        <button class="btn btn-success btn-full" onclick="register()">
+          Create New Account
+        </button>
+
+        <p id="auth-msg" class="message"></p>
+      </div>
+
+      <div id="feed-section" class="feed-container hidden">
+        <div class="card create-post-card">
+          <div class="post-input-header">
+            <input
+              type="text"
+              id="post-title"
+              placeholder="Post Title..."
+              class="input-field flat-input"
+            />
+          </div>
+          <textarea
+            id="post-content"
+            rows="3"
+            placeholder="What's on your mind?"
+            class="input-field flat-input"
+          ></textarea>
+          <div class="card-footer">
+            <p id="post-msg" class="message"></p>
+            <button class="btn btn-primary" onclick="createPost()">Post</button>
+          </div>
+        </div>
+
+        <div id="posts-list"></div>
+      </div>
+    </div>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
